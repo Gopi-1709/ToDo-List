@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+        }
+        .container{
+            text-align: center;
+        }
+        ul li{
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>To Do List</h1>
+        <input type="text" id="input">
+        <button id="" onclick="addTask()">Add</button>
+    
+        <ul id="list-container">
+            <li> Hello
+                <button onclick="deleteItem(event)">Completed</button>
+            </li>
+        
+        </ul>
+        
+    </div>
+</body>
+<script>
+    // selecting ul
+
+    var ul = document.getElementById('list-container');
+    var input = document.getElementById('input');
+
+    function addTask(){
+        var listItem = document.createElement('li');
+        listItem.innerHTML = input.value + "<button onclick='deleteItem(event)'>Completed</button>";
+        ul.append(listItem);
+    }
+
+    function deleteItem(event){
+        event.target.parentElement.remove();  // deletes the list which stores the value (line 14 - 16)
+    }
+</script>
+</html>
